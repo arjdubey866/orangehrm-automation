@@ -2,27 +2,26 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.WaitUtils;
 
 public class PIMPage {
 
-    WebDriver driver;
+    private WebDriver driver;
+    private WaitUtils wait;
 
-    By pimMenu = By.xpath("//span[text()='PIM']");
-    By addEmployeeBtn = By.xpath("//button[text()=' Add ']");
-    By firstName = By.name("firstName");
-    By lastName = By.name("lastName");
-    By saveBtn = By.xpath("//button[@type='submit']");
+    private By pimHeader = By.xpath("//h6[text()='PIM']");
+    private By addEmployeeBtn = By.xpath("//button[normalize-space()='Add']");
 
     public PIMPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WaitUtils(driver);
     }
 
-    public void addEmployee(String fName, String lName) {
+    public boolean isPIMPageDisplayed() {
+        return wait.waitForVisibility(pimHeader).isDisplayed();
+    }
 
-        driver.findElement(pimMenu).click();
-        driver.findElement(addEmployeeBtn).click();
-        driver.findElement(firstName).sendKeys(fName);
-        driver.findElement(lastName).sendKeys(lName);
-        driver.findElement(saveBtn).click();
+    public boolean isAddEmployeeButtonVisible() {
+        return wait.waitForVisibility(addEmployeeBtn).isDisplayed();
     }
 }

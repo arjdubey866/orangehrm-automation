@@ -6,24 +6,22 @@ import utils.WaitUtils;
 
 public class AdminPage {
 
-    WebDriver driver;
+    private WebDriver driver;
+    private WaitUtils wait;
 
-    By adminMenu = By.xpath("//span[text()='Admin']");
-    By addBtn = By.xpath("//button[text()=' Add ']");
-    By userRoleDropdown = By.xpath("(//div[@class='oxd-select-text'])[1]");
+    private By adminHeader = By.xpath("//h6[text()='Admin']");
+    private By addUserBtn = By.xpath("//button[normalize-space()='Add']");
 
     public AdminPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WaitUtils(driver);
     }
 
-    public void clickAdmin() {
-        driver.findElement(adminMenu).click();
+    public boolean isAdminPageDisplayed() {
+        return wait.waitForVisibility(adminHeader).isDisplayed();
     }
 
-    public void addUser() {
-
-        driver.findElement(addBtn).click();
-        driver.findElement(userRoleDropdown).click();
-        driver.findElement(By.xpath("//span[text()='Admin']")).click();
+    public boolean isAddUserButtonVisible() {
+        return wait.waitForVisibility(addUserBtn).isDisplayed();
     }
 }
